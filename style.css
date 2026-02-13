@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffdee9, #b5fffc);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* ================= NAVIGATION BAR ================= */
+.nav-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    padding: 10px 25px;
+    background: #ff6f91;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn:hover {
+    background: #ff4f78;
+}
+
+/* ================= RADIO BUTTONS HIDDEN ================= */
+input[name="tabs"] {
+    display: none;
+}
+
+/* ================= TAB CONTENT ================= */
+.tab-content {
+    display: none;
+    max-width: 800px;
+    background: white;
+    border-radius: 20px;
+    padding: 50px 30px;
+    text-align: center;
+}
+
+#tab1:checked ~ #letter,
+#tab2:checked ~ #music,
+#tab3:checked ~ #gallery {
+    display: block;
+}
+
+/* ================= HEADINGS & PARAGRAPHS ================= */
+h1 {
+    margin-bottom: 25px;
+    font-size: 36px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* ================= MUSIC BOXES ================= */
+.music-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.music-box {
+    display: block;
+    padding: 20px;
+    background: #ffdee9;
+    color: #5a2a2a;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 15px;
+    border: 2px solid #ff6f91;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.music-box:hover {
+    background: #ff6f91;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ================= FLOWER GALLERY ================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.flower {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flower input {
+    display: none; /* hide checkboxes */
+}
+
+.flower img {
+    width: 100%;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Lift the bouquet slightly when clicked */
+.flower input:checked + label img {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Love notes under the flower */
+.note {
+    display: none;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fb8fa8;
+}
+
+/* Show note when checkbox is checked */
+.flower input:checked ~ .note {
+    display: block;
+}
